@@ -122,7 +122,7 @@ def run4(): #x=3, y=0, sinine
     db.straight(-120)
     #tagasi ja ring
     db.turn(-90)
-    db.straight(-147)
+    db.straight(-150)
     db.turn(50)
     db.settings(200)
     db.straight(-300,wait=False)
@@ -159,76 +159,6 @@ def altrun4(): #x=3, y=0, sinine
     db.straight(-300)
     db.stop()
     return
-
-def asdrun3():#x=16
-    """Leaves, pushes compost and vert leaves, and puu tugi, x=16 y=0"""
-    db.reset()
-    tooriist_parem.reset_angle(0)
-    tooriist_vasak.reset_angle(0)
-    tooriist_vasak.run_angle(60,60,wait=False)
-    tooriist_parem.run_angle(400,-150,wait=False)
-    db.straight(760)
-    db.turn(-40)
-    #pickup leaves
-    db.straight(80)
-    tooriist_vasak.run_angle(300,170)
-    tooriist_vasak.run_angle(200,-210,wait=False)
-    #move to compost while dropping leaves
-    db.arc(580,-50)
-    #drive slowly into compost
-    db.settings(straight_speed=175)
-    db.straight(-220)
-    tooriist_vasak.run_angle(700,210)
-    db.settings(straight_speed=400)
-    db.straight(100)
-    db.settings(straight_speed=300,turn_acceleration=1000,turn_rate=500)
-    tooriist_parem.run_angle(150,140,wait=False)
-    #move towards ant and mycelium
-    db.turn(110)
-    db.straight(280)
-    db.turn(70)
-    db.straight(380)
-    db.turn(45)
-    db.straight(130)
-    db.turn(-90)
-    #drive into ant
-    db.use_gyro(False)
-    db.settings(straight_speed=100)
-    db.straight(150)
-    db.straight(-2)
-    db.turn(6)
-    db.settings(straight_speed=400)
-    #Loo white cum up
-    tooriist_parem.dc(-100)
-    wait(200)
-    tooriist_parem.stop()
-    #mine puu tuge juurde
-    db.use_gyro(True)
-    db.straight(-100)
-    db.turn(90,absolute=True)
-    tooriist_parem.run_target(600,0,wait=False)
-    db.straight(280)
-    db.turn(-4)
-    db.straight(130)
-    #loo puu tuge yles
-    tooriist_parem.dc(-100)
-    wait(150)
-    tooriist_parem.stop()
-    tooriist_parem.run_target(600,0)
-    db.straight(-60)#-45
-    db.turn(26)#30
-    db.straight(20)
-    wait(500)
-    #vota seeme
-    tooriist_parem.run_angle(50,-50)
-    wait(200)
-    #tooriist_parem.stop()
-    tooriist_parem.run_target(600,0)
-    db.settings(turn_rate=100)
-    db.turn(170,absolute=True)
-    db.straight(700)
-    return
-
 
 def run3():  # x=16
     """Leaves, pushes compost and vert leaves, and puu tugi, x=16 y=0"""
@@ -414,11 +344,11 @@ def run1():
 
     # X=16 now bananatree
     waitforButtonPress()
-    tooriist_parem.run_until_stalled(-700,duty_limit=40)
+    tooriist_parem.dc(-40)
     tooriist_vasak.run_until_stalled(-400,duty_limit=20)
     tooriist_vasak.run_angle(300,70,wait=False)
     db.arc(400,distance=410)
-    tooriist_vasak.run_angle(200,70,wait=False)
+    tooriist_vasak.run_angle(200,60,wait=False)
     db.settings(straight_speed=120)
     db.straight(-150,wait=False)
     wait(1000)
@@ -480,9 +410,7 @@ def ttest():
 """Call functions here"""
 """todo run3"""
 
-run3()
-
-while False:
+while True:
     hub.display.char(str(num))
 
     pressed = []
