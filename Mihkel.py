@@ -27,6 +27,9 @@ db.settings(
     turn_rate=400,#max 370, saab panna 400
     turn_acceleration=600)#max 5000
 
+db.distance_control.target_tolerances(5,2)
+db.heading_control.target_tolerances(7,4)
+
 def resetParem(speed=600, angle=0):
     """Resets parem tooriist to zero angle"""
     tooriist_parem.run_target(speed, angle)
@@ -45,16 +48,6 @@ def resetRiist(speed=400,angle=0):
         pass
     return
 
-def zerovasaktooriist(speed=200):
-    """Sets the motor's zero angle to mechanical endpoint"""
-    vasak_mootor.reset_angle(vasak_mootor.run_until_stalled(speed,duty_limit=30))
-    return
-
-def zeroparemtooriist(speed=200):
-    """Sets the motor's zero angle to mechanical endpoint"""
-    parem_mootor.reset_angle(parem_mootor.run_until_stalled(speed,duty_limit=30))
-    return
-
 def waitforButtonPress():
     """Waits for any button press to proceeed(except centre)."""
     while not any(hub.buttons.pressed()):
@@ -64,9 +57,9 @@ def waitforButtonPress():
 
 def run6():
     """x=8, spread and insert seeds"""
-    db.straight(220)
+    db.straight(230)
     tooriist_vasak.run_angle(300,-200)
-    db.straight(50)
+    db.straight(45)
     tooriist_parem.run_angle(100,-180)
     tooriist_vasak.run_angle(300,60)
     db.straight(-400)
@@ -188,8 +181,8 @@ def run3():
     db.straight(700)
     return
 
-def run2():#Starting pos on all vasakult 4 ruut(parem külg)
-    """Root, BigTree ja Antleaf. Punane X=7 Y=0"""
+def oldrun2():#Starting pos on all vasakult 4 ruut(parem külg)
+    """Root, BigTree ja Antleaf. Punane X=7 x=8 Y=0"""
     db.settings(
         straight_speed=350,#max 432, saab panna 450
         straight_acceleration=900,#max 5000
@@ -240,33 +233,47 @@ def run2():#Starting pos on all vasakult 4 ruut(parem külg)
     db.stop()
     return
 
-def altrun2():
-    db.settings(straight_acceleration=200,turn_acceleration=100)
-    db.straight(660)
-    db.turn(-90)
-    db.straight(-320)
+def run2():
+    """x=8 punane"""
+    #run to tree
+    db.settings(straight_acceleration=1000,turn_acceleration=400)#x=8
+    db.straight(640)
+    db.turn(-90) 
+    db.straight(-295)
     db.turn(0,absolute=True)
-    db.settings(450)
-    db.straight(260)
+    #into tree
+    db.settings(200)
+    db.straight(270)
+    wait(600)
     db.use_gyro(False)
-    db.settings(turn_acceleration=1000,straight_acceleration=1300)
-    for _ in range(2):
-        db.turn(40)
-        db.turn(-40)
-    for i in range(3):
-        db.straight(150)
-        if i == 2: db.settings(100)
-        db.straight(-100)
-    db.settings(400)
-    db.use_gyro(True)
-    db.settings(turn_acceleration=600)
-    wait(500)
-    db.straight(-150)
-    db.turn(0,absolute=True)
-    db.turn(10)
+    for _ in range(3):
+        db.straight(-30)
+        db.straight(40)
+    db.settings(75)
+    db.straight(-200)
+    #snake
     tooriist_parem.run_until_stalled(-600,duty_limit=16)
-    tooriist_parem.run_angle(300,50)
-    db.turn(0,absolute=True)
+    waitforButtonPress()
+    tooriist_parem.run_angle(300, 40)
+    db.settings(200)
+    waitforButtonPress()
+    db.straight(90)
+    #tooriist_parem.run_angle(400,65)
+    waitforButtonPress()
+    tooriist_parem.run_until_stalled(400,duty_limit=60)
+    tooriist_parem.hold()
+    waitforButtonPress()
+    #db.straight(-20)
+    db.use_gyro(False)
+    waitforButtonPress()
+    db.turn(39)
+    waitforButtonPress()
+    db.straight(-120)
+    waitforButtonPress()
+    db.use_gyro(True)
+    db.turn(50, absolute=True)
+    db.settings(450)
+    db.straight(-800)
     return
 
 def run1():
@@ -298,23 +305,68 @@ def run1():
     db.straight(-400)
     return
 
+def run1alt():
+    """Droon ja banana tree. Start Punane X=4 Y=1.25
+        Pullback tomba punansestjoonest hiina seinani x2"""
+    db.settings(straight_speed=300)
+    tooriist_parem.hold()
+    db.straight(670)
+    wait(200)
+    tooriist_parem.run_until_stalled(300,duty_limit=80)
+    tooriist_parem.run_angle(300,-70)
+    db.straight(-700,wait=False)
+    wait(600)
+    tooriist_parem.run_angle(450,120,wait=False)
+    db.straight(-500)
+    db.stop()
+
+    # X=16 now bananatree
+    waitforButtonPress()
+    tooriist_parem.run_until_stalled(-700,duty_limit=40)
+    tooriist_vasak.run_until_stalled(-400,duty_limit=20)
+    tooriist_vasak.run_angle(300,70,wait=False)
+    db.arc(400,distance=410)
+    tooriist_vasak.run_angle(200,70,wait=False)
+    db.settings(straight_speed=120)
+    db.straight(-150,wait=False)
+    wait(1000)
+    db.settings(straight_speed=400)
+    db.straight(-400)
+    return
+
+def run6():
+    """Seemned. Start Sinine x=7 Y=0"""
+    db.straight(245)
+    tooriist_vasak.run_angle(300, -70)
+    db.settings(straight_acceleration=300, straight_speed= 200)
+    db.straight(58)
+    tooriist_parem.run_angle(220, -180)
+    tooriist_vasak.run_angle(300, 70, wait=False)
+    wait(150)
+    db.settings(straight_acceleration=1500, straight_speed= 430)
+    db.straight(-400)
+    tooriist_parem.run_angle(150, 180)
+
 def test():
     """for testing things"""
+    db.settings(150)
+    db.straight(260)
+    db.use_gyro(False)
+    for _ in range(2):
+        db.straight(-30)
+        db.straight(30)
+    db.settings(50)
+    db.straight(-100)
     return
 
 def ttest():
     """for testing things v2"""
-    db.turn(0,absolute=True)
-    db.stop()
-    waitforButtonPress()
-    db.turn(0,absolute=True)
-    db.stop()
+    
     return
 
 """Call functions here"""
 
-altrun2()
-
+run2()
 """
 Todo:
 Program bigtree and root(run 2)
