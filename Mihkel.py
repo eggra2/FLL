@@ -8,7 +8,11 @@ hub = PrimeHub(
     top_side=Axis.Z,
     front_side=Axis.X)
 
+hub.system.set_stop_button(Button.BLUETOOTH)
+
 work = 'Ture'
+num = 1
+pressed = []
 
 axle_lenght = 123.8#140#133.7
 wheel_diameter = 49.2
@@ -56,14 +60,17 @@ def waitforButtonPress():
     return
 
 def run6():
-    """x=8, spread and insert seeds"""
-    db.straight(230)
-    tooriist_vasak.run_angle(300,-200)
-    db.straight(45)
-    tooriist_parem.run_angle(100,-180)
-    tooriist_vasak.run_angle(300,60)
+    """Seemned. Start Sinine x=7 Y=0"""
+    db.straight(245)
+    tooriist_vasak.run_angle(300, -70)
+    db.settings(straight_acceleration=300, straight_speed= 200)
+    db.straight(58)
+    tooriist_parem.run_angle(220, -180)
+    tooriist_vasak.run_angle(300, 70, wait=False)
+    wait(150)
+    db.settings(straight_acceleration=1500, straight_speed= 430)
     db.straight(-400)
-    return
+    tooriist_parem.run_angle(150, 180)
 
 def run5():
     """Teeb Garden ja JungleRoots. Masin Sinine x telg 8'nda joone peale X=8 Y=0"""
@@ -239,11 +246,13 @@ def run2():
     db.settings(straight_acceleration=1000,turn_acceleration=400)#x=8
     db.straight(640)
     db.turn(-90) 
-    db.straight(-295)
+    db.straight(-285)
     db.turn(0,absolute=True)
     #into tree
     db.settings(200)
-    db.straight(270)
+    db.straight(140)#270
+    db.straight(-100)
+    db.straight(230)
     wait(600)
     db.use_gyro(False)
     for _ in range(3):
@@ -253,23 +262,17 @@ def run2():
     db.straight(-200)
     #snake
     tooriist_parem.run_until_stalled(-600,duty_limit=16)
-    waitforButtonPress()
     tooriist_parem.run_angle(300, 40)
     db.settings(200)
-    waitforButtonPress()
     db.straight(90)
     #tooriist_parem.run_angle(400,65)
-    waitforButtonPress()
-    tooriist_parem.run_until_stalled(400,duty_limit=60)
+    tooriist_parem.dc(60)
+    wait(1200)
     tooriist_parem.hold()
-    waitforButtonPress()
     #db.straight(-20)
     db.use_gyro(False)
-    waitforButtonPress()
     db.turn(39)
-    waitforButtonPress()
     db.straight(-120)
-    waitforButtonPress()
     db.use_gyro(True)
     db.turn(50, absolute=True)
     db.settings(450)
@@ -334,19 +337,6 @@ def run1alt():
     db.straight(-400)
     return
 
-def run6():
-    """Seemned. Start Sinine x=7 Y=0"""
-    db.straight(245)
-    tooriist_vasak.run_angle(300, -70)
-    db.settings(straight_acceleration=300, straight_speed= 200)
-    db.straight(58)
-    tooriist_parem.run_angle(220, -180)
-    tooriist_vasak.run_angle(300, 70, wait=False)
-    wait(150)
-    db.settings(straight_acceleration=1500, straight_speed= 430)
-    db.straight(-400)
-    tooriist_parem.run_angle(150, 180)
-
 def test():
     """for testing things"""
     db.settings(150)
@@ -366,8 +356,43 @@ def ttest():
 
 """Call functions here"""
 
-run2()
-"""
-Todo:
-Program bigtree and root(run 2)
-"""
+while True:
+    hub.display.char(str(num))
+
+    pressed = []
+    hub.system.set_stop_button(Button.BLUETOOTH)
+
+    while not pressed:
+        pressed = hub.buttons.pressed()
+        wait(20)
+
+    if Button.RIGHT in pressed:
+        num += 1
+        if num > 6: 
+            num = 6
+
+    elif Button.LEFT in pressed:
+        num -= 1
+        if num < 1: 
+            num = 1
+
+    elif Button.CENTER in pressed:
+        while hub.buttons.pressed():
+            wait(20)
+        hub.system.set_stop_button(Button.CENTER)
+        if num == 1:
+            run1()
+        elif num == 2:
+            run2()
+        elif num == 3:
+            run3()
+        elif num == 4:
+            run4()
+        elif num == 5:
+            run5()
+        elif num == 6:
+            run6()
+
+    # Wait until the button is released
+    while hub.buttons.pressed():
+        wait(20)
