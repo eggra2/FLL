@@ -190,7 +190,7 @@ def run3():  # x=16
     resetParem()
     db.straight(385)
     db.turn(135,absolute=True)
-    db.straight(165)
+    db.straight(150)
     db.turn(45,absolute=True)
     # drive into ant
     db.use_gyro(False)
@@ -208,7 +208,7 @@ def run3():  # x=16
     db.straight(-100)
     db.turn(90, absolute=True)
     tooriist_parem.run_target(600, 0, wait=False)
-    db.straight(280)
+    db.straight(270)
     db.turn(82,absolute=True)
     db.straight(120)
     # loo puu tuge yles
@@ -289,7 +289,7 @@ def run2():
     db.settings(straight_acceleration=1000,turn_acceleration=400)#x=8
     db.straight(640)
     db.turn(-90) 
-    db.straight(-285)
+    db.straight(-283)
     db.turn(0,absolute=True)
     #into tree
     db.settings(200)
@@ -324,6 +324,8 @@ def run2():
     db.straight(-800,wait=False)
     wait(1800)
     db.stop()
+    waitforButtonPress()
+    run25()
     return
 
 def run1():
@@ -389,7 +391,63 @@ def test():
     """for testing things"""
     return
 
-def ttest():
+def run31():
+    db.reset()
+    tooriist_parem.reset_angle(0)
+    tooriist_vasak.reset_angle(0)
+    db.settings(400,1000)
+    tooriist_parem.run_angle(300,-170,wait=False)
+    tooriist_vasak.run_angle(300,170,wait=False)
+    db.straight(785-3)
+    db.turn(-45,absolute=True)
+    tooriist_vasak.run_until_stalled(-300,duty_limit=20)
+    db.straight(80)
+    db.straight(-23)
+    tooriist_vasak.dc(78)
+    wait(200)
+    tooriist_vasak.run_until_stalled(300,duty_limit=20)
+    db.arc(660, -45)
+    db.settings(200)
+    db.straight(-120)
+    db.settings(400)
+    run32()
+    return
+
+def run32():
+    resetParem()
+    db.straight(100)
+    db.turn(45,absolute=True)
+    db.straight(320)
+    db.turn(90,absolute=True)
+    db.straight(300-20)
+    db.turn(135,absolute=True)
+    db.straight(150-20)
+    db.turn(45,absolute=True)
+    #drive into ant
+    db.settings(100)
+    db.straight(140-20)
+    db.settings(400)
+    tooriist_parem.dc(-100)
+    wait(200)
+    tooriist_parem.stop()
+    #Goto tree
+    db.straight(-40)
+    db.turn(90,absolute=True)
+    resetParem()
+    db.straight(360-22)
+    tooriist_parem.dc(-60)
+    wait(200)
+    resetParem()
+    db.straight(-130)
+    db.turn(110-1,absolute=True)
+    db.straight(100)
+    tooriist_parem.run_angle(50,-60)
+    resetParem()
+    db.turn(60)
+    db.straight(600)
+    return
+
+def run25():
     """run 2.5 x=15 punane"""
     tooriist_parem.reset_angle(0)
     tooriist_vasak.reset_angle(0)
@@ -410,7 +468,9 @@ def ttest():
 """Call functions here"""
 """todo run3"""
 
-while True:
+run31()
+
+while False:
     hub.display.char(str(num))
 
     pressed = []
