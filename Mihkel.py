@@ -9,9 +9,21 @@ hub = PrimeHub(
     front_side=Axis.X)
 
 #fundamentals
-work = 'Ture'
-drive = "straigth"
-
+welcome_to_the_team = {
+    "work": "True",
+    "drive": "straight",
+    "Mihkel": "gay",
+    "whole_team": "lgbtq pro max+ 5g",
+    "Kevin Ennemuist": ["catboy", "SMASH"],
+    "Egert": ["Egg", "Cock und ball Torture machine"],
+    "Beijing": "Wassap",
+    "Team": "North Korea supporters kawaii",
+    "Jaak": "FURRY",
+    "Jakov": "FEMBOY THE 9-th",
+    "Trevori": ["Perepea", "furry femboy twink", "Mega Epsitine"],
+    "jass": "maskott",
+    "Sass": ["lendav cuc und pallen", "niger"]
+}
 #other not so important things
 num = 1
 pressed = []
@@ -61,7 +73,7 @@ def waitforButtonPress():
         pass
     return
 
-def run6():
+def run6():#sinine
     """Seemned. Start Sinine x=6 Y=1"""
     db.reset()
     tooriist_vasak.reset_angle(0)
@@ -74,37 +86,30 @@ def run6():
     resetVasak()
     return
 
-def run5():#X=8
-    """Teeb Garden ja JungleRoots. Masin Sinine x telg 8'nda joone peale X=8 Y=0"""
-    #Go to compost
-    db.reset()
-    db.straight(51)
-    db.turn(-52.5)
-    db.straight(620)
+def run5():#sinine x=16
+    """Start X = 16, Y = 0, Sinine"""
+    tooriist_parem.reset_angle(0)
+    #laheb garden
+    db.straight(50)
+    db.turn(-60)
+    db.straight(540-8)
     db.turn(0,absolute=True)
-    db.straight(88)
-    db.turn(-90,absolute=True)
-    #run into compost
-    db.settings(straight_acceleration=1000,straight_speed=100,turn_rate=400)
-    db.straight(75)
-    db.settings(straight_acceleration=3000,straight_speed=450,turn_rate=400)
-    #get back bump and seed
-    db.straight(-170)
-    wait(200)
-    db.settings(straight_acceleration=1800,straight_speed=400,turn_rate=400)
-    db.straight(46)
-    db.turn(50)
-    db.straight(-60)
-    db.use_gyro(False)
-    db.turn(-20)
-    db.stop()
-    db.turn(10)
-    db.use_gyro(True)
-    db.settings(150)
-    db.straight(-350,wait=False)
-    wait(1400)
-    db.settings(400)
-    db.arc(600,distance=-550)
+    db.straight(230+5)
+    db.turn(-90, absolute=True)
+    db.settings(100)
+    db.straight(70-4)
+    db.settings(50)
+    db.straight(-10)
+    db.settings(450,5000)
+    db.straight(-120+5)
+    db.settings(400,1000)
+    db.straight(34)
+    db.turn(0,absolute=True)
+    db.straight(-120-7)
+    db.turn(-40,absolute=True)
+    db.straight(-90)
+    tooriist_parem.run_angle(200, -95)
+    db.arc(600,-60)
     return
 
 def run4(): #x=3, y=0, sinine
@@ -132,7 +137,7 @@ def run4(): #x=3, y=0, sinine
 
     return
 
-def run3():
+def run3():#x=16 punane
     db.reset()
     tooriist_parem.reset_angle(0)
     tooriist_vasak.reset_angle(0)
@@ -187,59 +192,7 @@ def run3():
     db.straight(600)
     return
 
-def oldrun2():#Starting pos on all vasakult 4 ruut(parem külg)
-    """Root, BigTree ja Antleaf. Punane X=7 x=8 Y=0"""
-    db.settings(
-        straight_speed=350,#max 432, saab panna 450
-        straight_acceleration=900,#max 5000
-        turn_rate=300,#max 370, saab panna 400
-        turn_acceleration=300)#max 5000
-    tooriist_parem.reset_angle(0)
-    tooriist_vasak.reset_angle(0)
-    tooriist_vasak.run_angle(400,-170)
-    db.straight(100)
-    db.turn(45)
-    db.straight(80)
-    db.turn(-45)
-    db.straight(565)
-    #loo yles
-    tooriist_parem.dc(100)
-    wait(200)
-    tooriist_parem.brake()
-    resetParem()
-    db.straight(20)
-    #reveal leaves
-    tooriist_vasak.run_angle(50,178)
-    wait(700)
-    tooriist_vasak.run_angle(60,-70)
-    tooriist_vasak.run_angle(300,-120)
-    #move back
-    db.straight(-90-30)
-    db.turn(-90)
-    db.straight(-270+3)
-    #line up to tree
-    db.turn(0,absolute=True)
-    tooriist_parem.run_until_stalled(-600,duty_limit=16)
-    tooriist_parem.run_angle(300,50)
-    db.settings(straight_speed=150)
-    db.straight(145)
-    tooriist_parem.run_angle(300,45)
-    #ram tree
-    db.settings(straight_speed=450)
-    db.straight(250)
-    db.settings(200)
-    wait(400)
-    for _ in range(2):
-        db.straight(-50)
-        db.straight(140)
-    db.settings(400)
-    db.arc(-400,distance=-150)
-    db.straight(-900,wait=False)
-    wait(2200)
-    db.stop()
-    return
-
-def run2():
+def run2():#punane 1. x=8 2. x=15
     """x=8 punane"""
     #run to tree
     db.reset()
@@ -263,12 +216,13 @@ def run2():
     db.settings(250)
     db.straight(-110)
     #snake
+    tooriist_parem.run_angle(400,-160)
     tooriist_parem.run_until_stalled(-600,duty_limit=16)
     tooriist_parem.run_angle(300, 40)
     db.settings(200)
     db.straight(90)
     tooriist_parem.dc(50)
-    wait(1100)
+    wait(800)
     tooriist_parem.hold()
     db.use_gyro(False)
     db.straight(-20)
@@ -305,7 +259,7 @@ def run2():
     db.straight(-710)
     return
 
-def run1():
+def run1():#x=4 punane
     """Droon ja banana tree. Start Punane X=4 Y=0
         Pullback tomba punansestjoonest hiina seinani x2"""
     db.reset()
@@ -336,11 +290,10 @@ def run1():
     return
 
 def test():
-    """for testing things"""
+    """for testing things, DO NOT DELETE WITHOUT PREMISON"""
     return
 
 """Call functions here"""
-
 
 while True:
     db.stop()
@@ -375,6 +328,7 @@ while True:
             num = 1
 
     elif Button.CENTER in pressed:
+        db.reset()
         while hub.buttons.pressed():
             wait(20)
         hub.system.set_stop_button(Button.CENTER)
