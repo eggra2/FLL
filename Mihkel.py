@@ -82,6 +82,7 @@ def run6():#sinine
     #tooriist_vasak.run_angle(300, -150)
     tooriist_vasak.run_until_stalled(-300,duty_limit=60)
     wait(600)
+    db.use_gyro(False)
     db.straight(-400)
     resetVasak()
     return
@@ -112,32 +113,31 @@ def run5():#sinine x=16
     db.arc(600,-60)
     return
 
-def run4(): #x=3, y=0, sinine
+def run4(): #x=16, y=0, sinine
+    """Child Dropper and circle"""
     #sõida lapse juurde
     db.distance_control.target_tolerances(13,6)
     db.heading_control.target_tolerances(17,7)
-    db.straight(20)
-    db.turn(-15)
-    db.straight(685)
-    db.turn(54)
-    db.straight(140)
-    db.stop()
+    db.straight(740)
+    db.turn(45,absolute=True)
+    #soida sisse ja kukuta laps
+    db.straight(90)
     tooriist_parem.run_angle(100,135)
     tooriist_parem.run_angle(300,-135,wait=False)
-    db.straight(-120)
-    #tagasi ja ring
-    db.turn(-90)
-    db.straight(-150)
-    db.turn(50)
-    db.settings(200)
-    db.straight(-300,wait=False)
-    wait(1400)
-    db.settings(450)
+    #mine ronga juurde
+    db.straight(-110)
+    db.turn(-45,absolute=True)
+    db.straight(-180)
+    db.turn(0,absolute=True)
+    #vii rongas konksu peale
+    db.straight(-200)
+    db.turn(-10,absolute=True)
+    db.use_gyro(False)
     db.straight(-300)
-
     return
 
 def run3():#x=16 punane
+    db.heading_control.target_tolerances(10,6)
     db.reset()
     tooriist_parem.reset_angle(0)
     tooriist_vasak.reset_angle(0)
@@ -147,7 +147,7 @@ def run3():#x=16 punane
     db.straight(785-3)
     db.turn(-45,absolute=True)
     tooriist_vasak.run_until_stalled(-300,duty_limit=20)
-    db.straight(80)
+    db.straight(80-15)
     db.straight(-23)
     tooriist_vasak.dc(83)
     wait(200)
@@ -157,17 +157,21 @@ def run3():#x=16 punane
     db.straight(-120)
     db.settings(400)
     #Teine pool koodist alustab kompostist
-    resetParem()
     db.straight(100)
-    db.distance_control.target_tolerances(4,2)
-    db.heading_control.target_tolerances(3,3)
+    #db.distance_control.target_tolerances(4,2)
+    #db.heading_control.target_tolerances(3,3)
     db.turn(45,absolute=True)
     db.straight(320)
     db.turn(90,absolute=True)
     db.straight(300)
     db.turn(135,absolute=True)
-    db.straight(150-60-3)
+    db.straight(150-50)
     db.turn(45,absolute=True)
+    #reset parem tooriist
+    tooriist_parem.run_angle(500,150)
+    tooriist_parem.run_until_stalled(300,duty_limit=16)
+    tooriist_parem.stop()
+    tooriist_parem.reset_angle(0)
     #drive into ant
     db.settings(100)
     db.straight(140-20)
@@ -179,16 +183,18 @@ def run3():#x=16 punane
     db.straight(-40)
     db.turn(90,absolute=True)
     resetParem()
-    db.straight(360-15)
+    db.straight(360-10)
     tooriist_parem.dc(-60)
     wait(200)
     resetParem()
     db.straight(-130+10)
-    db.turn(110+2,absolute=True)
-    db.straight(100-10)
-    tooriist_parem.run_angle(50,-70)
-    resetParem()
+    db.turn(113,absolute=True)
+    db.settings(100)
+    db.straight(100+30)
+    db.straight(-40)
     db.turn(60)
+    db.settings(450)
+    db.use_gyro(False)
     db.straight(600)
     return
 
@@ -256,6 +262,7 @@ def run2():#punane 1. x=8 2. x=15
     wait(700)
     tooriist_vasak.run_angle(60,-70)
     tooriist_vasak.run_angle(300,-120)
+    db.use_gyro(False)
     db.straight(-710)
     return
 
@@ -272,11 +279,14 @@ def run1():#x=4 punane
     db.straight(-700,wait=False)
     wait(600)
     tooriist_parem.run_angle(450,120,wait=False)
+    db.use_gyro(False)
     db.straight(-500)
     db.stop()
 
     # X=16 now bananatree
+    db.use_gyro(True)
     waitforButtonPress()
+    db.reset()
     tooriist_parem.dc(-40)
     tooriist_vasak.run_until_stalled(-400,duty_limit=20)
     tooriist_vasak.run_angle(300,70,wait=False)
@@ -286,6 +296,7 @@ def run1():#x=4 punane
     db.straight(-150,wait=False)
     wait(1000)
     db.settings(straight_speed=400)
+    db.use_gyro(False)
     db.straight(-400)
     return
 
@@ -293,7 +304,11 @@ def test():
     """for testing things, DO NOT DELETE WITHOUT PREMISON"""
     return
 
+def ttest():
+    return
+
 """Call functions here"""
+
 
 while True:
     db.stop()
