@@ -45,8 +45,8 @@ db.settings(
     turn_rate=400,#max 370, saab panna 400
     turn_acceleration=600)#max 5000
 
-db.distance_control.target_tolerances(5,2)
-db.heading_control.target_tolerances(7,4)
+db.distance_control.target_tolerances(4,1)
+db.heading_control.target_tolerances(3,1)
 
 def resetParem(speed=600, angle=0):
     """Resets parem tooriist to zero angle"""
@@ -89,7 +89,7 @@ def run6():#sinine
 
 def run5():#sinine x=16
     """Start X = 16, Y = 0, Sinine"""
-    tooriist_parem.reset_angle(0)
+    tooriist_parem.reset_angle(0)#toorist parem alla et kergem setupida
     #laheb garden
     db.straight(50)
     db.turn(-60)
@@ -101,12 +101,13 @@ def run5():#sinine x=16
     db.straight(70-4)
     db.settings(50)
     db.straight(-10)
+    #loo kiiresti sisse
     db.settings(450,5000)
     db.straight(-120+5)
     db.settings(400,1000)
     db.straight(34)
     db.turn(0,absolute=True)
-    db.straight(-120-7)
+    db.straight(-120)
     db.turn(-40,absolute=True)
     db.straight(-90)
     tooriist_parem.run_angle(200, -95)
@@ -137,35 +138,32 @@ def run4(): #x=16, y=0, sinine
     return
 
 def run3():#x=16 punane
-    db.heading_control.target_tolerances(10,6)
     db.reset()
     tooriist_parem.reset_angle(0)
     tooriist_vasak.reset_angle(0)
     db.settings(400,1000)
     tooriist_parem.run_angle(300,-170,wait=False)
     tooriist_vasak.run_angle(300,170,wait=False)
-    db.straight(785-3)
+    db.straight(787)
     db.turn(-45,absolute=True)
     tooriist_vasak.run_until_stalled(-300,duty_limit=20)
     db.straight(80-15)
-    db.straight(-23)
+    db.straight(-18)
     tooriist_vasak.dc(83)
     wait(200)
     tooriist_vasak.run_until_stalled(300,duty_limit=20)
-    db.arc(660, -45)
+    db.arc(610, -45)
     db.settings(200)
-    db.straight(-120)
+    db.straight(-180)
     db.settings(400)
     #Teine pool koodist alustab kompostist
     db.straight(100)
-    #db.distance_control.target_tolerances(4,2)
-    #db.heading_control.target_tolerances(3,3)
     db.turn(45,absolute=True)
     db.straight(320)
     db.turn(90,absolute=True)
-    db.straight(300)
+    db.straight(300+20)
     db.turn(135,absolute=True)
-    db.straight(150-50)
+    db.straight(150-80)
     db.turn(45,absolute=True)
     #reset parem tooriist
     tooriist_parem.run_angle(500,150)
@@ -184,14 +182,17 @@ def run3():#x=16 punane
     db.turn(90,absolute=True)
     resetParem()
     db.straight(360-10)
+    #tuge puule
     tooriist_parem.dc(-60)
-    wait(200)
+    wait(150)
     resetParem()
+    #vaja vahem tagasi ja rohkem keerata
     db.straight(-130+10)
-    db.turn(113,absolute=True)
+    db.turn(111,absolute=True)
     db.settings(100)
     db.straight(100+30)
     db.straight(-40)
+    db.settings(turn_acceleration=500,turn_rate=100)
     db.turn(60)
     db.settings(450)
     db.use_gyro(False)
@@ -204,20 +205,23 @@ def run2():#punane 1. x=8 2. x=15
     db.reset()
     tooriist_parem.reset_angle(0)
     db.settings(straight_acceleration=1000,turn_acceleration=400)#x=8
+    db.heading_control.target_tolerances(4,3)
     db.straight(640)
     db.turn(-90) 
-    db.straight(-283-4)
+    db.straight(-280-17)
     db.turn(0,absolute=True)
     #into tree
     db.settings(200)
-    db.straight(140)#270
-    db.straight(-100+20)
+    db.straight(160)#270
+    db.straight(-100+30)
     db.straight(230-20+5)
     db.use_gyro(False)
+    db.settings(450,2000)
+    db.heading_control.target_tolerances(7,4)
     for _ in range(2):
         db.straight(-30)
         db.straight(27)
-    db.settings(75)
+    db.settings(75,1000)
     db.straight(-90)
     db.settings(250)
     db.straight(-110)
@@ -247,9 +251,10 @@ def run2():#punane 1. x=8 2. x=15
     wait(1800)
     db.stop()
     tooriist_parem.stop()
+
     waitforButtonPress()# Reset robot x = 15
     tooriist_vasak.reset_angle(0)
-    tooriist_parem.run_angle(300,-160,wait=False,then=Stop.HOLD)
+    tooriist_parem.run_angle(300,-165,wait=False,then=Stop.HOLD)
     db.straight(690)
     tooriist_parem.reset_angle(0)
     tooriist_parem.dc(100)
@@ -268,14 +273,15 @@ def run2():#punane 1. x=8 2. x=15
 
 def run1():#x=4 punane
     """Droon ja banana tree. Start Punane X=4 Y=0
-        Pullback tomba punansestjoonest hiina seinani x2"""
+    Pullback tomba punansestjoonest hiina seinani x2"""
     db.reset()
     db.settings(straight_speed=300)
     tooriist_parem.hold()
-    db.straight(670)
-    wait(200)
-    tooriist_parem.run_until_stalled(300,duty_limit=70)
-    tooriist_parem.run_angle(300,-70)
+    db.straight(660)
+    tooriist_vasak.dc(15)
+    wait(100)
+    tooriist_vasak.stop()
+    tooriist_parem.run_until_stalled(500,duty_limit=75)
     db.straight(-700,wait=False)
     wait(600)
     tooriist_parem.run_angle(450,120,wait=False)
@@ -288,13 +294,15 @@ def run1():#x=4 punane
     waitforButtonPress()
     db.reset()
     tooriist_parem.dc(-40)
+    wait(200)
     tooriist_vasak.run_until_stalled(-400,duty_limit=20)
     tooriist_vasak.run_angle(300,70,wait=False)
-    db.arc(400,distance=410)
-    tooriist_vasak.run_angle(200,60,wait=False)
-    db.settings(straight_speed=120)
+    db.arc(390,distance=400-20)
+    tooriist_vasak.run_angle(400,40,then=Stop.HOLD)
+    db.settings(straight_speed=50)
+    tooriist_vasak.run_angle(50,20,wait=False)
     db.straight(-150,wait=False)
-    wait(1000)
+    wait(1400)
     db.settings(straight_speed=400)
     db.use_gyro(False)
     db.straight(-400)
@@ -304,12 +312,7 @@ def test():
     """for testing things, DO NOT DELETE WITHOUT PREMISON"""
     return
 
-def ttest():
-    return
-
 """Call functions here"""
-
-
 while True:
     db.stop()
     tooriist_parem.stop()
